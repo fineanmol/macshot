@@ -1,0 +1,1 @@
+{"uuid":"unsafe@macshot-test","name":"macshot test helper","description":"Test only: enables Shell.Eval (unsafe mode) inside the isolated headless test shell.","shell-version":["50"]}

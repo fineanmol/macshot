@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.macshot" path="/org/gnome/shell/extensions/macshot/">
+    <key name="location" type="s"><default>'~/Desktop'</default>
+      <summary>Folder where captures are saved (~ expanded)</summary></key>
+    <key name="type" type="s">
+      <choices><choice value="png"/><choice value="jpg"/></choices>
+      <default>'png'</default><summary>Image format</summary></key>
+    <key name="name" type="s"><default>'Screenshot'</default><summary>File name prefix</summary></key>
+    <key name="include-date" type="b"><default>true</default><summary>Include date and time in the name</summary></key>
+    <key name="disable-shadow" type="b"><default>false</default><summary>Window captures without shadow</summary></key>
+    <key name="show-thumbnail" type="b"><default>true</default><summary>Show the floating thumbnail</summary></key>
+    <key name="remember-selection" type="b"><default>true</default><summary>Remember last selection (⌘⇧5)</summary></key>
+    <key name="show-cursor" type="b"><default>false</default><summary>Include the pointer in captures</summary></key>
+    <key name="timer" type="i"><range min="0" max="10"/><default>0</default><summary>Capture delay in seconds (0, 5, 10)</summary></key>
+    <key name="sound" type="b"><default>true</default><summary>Play the shutter sound</summary></key>
+    <key name="thumbnail-timeout" type="i"><range min="1" max="60"/><default>5</default><summary>Seconds the thumbnail stays up</summary></key>
+    <!-- keybindings: ⌘ maps to Ctrl (muscle memory from the stopgap); the ⌃ clipboard variant adds Alt -->
+    <key name="capture-screen" type="as"><default>['&lt;Control&gt;&lt;Shift&gt;3']</default><summary>⌘⇧3</summary></key>
+    <key name="capture-screen-clipboard" type="as"><default>['&lt;Control&gt;&lt;Alt&gt;&lt;Shift&gt;3']</default><summary>⌘⌃⇧3</summary></key>
+    <key name="capture-selection" type="as"><default>['&lt;Control&gt;&lt;Shift&gt;4']</default><summary>⌘⇧4</summary></key>
+    <key name="capture-selection-clipboard" type="as"><default>['&lt;Control&gt;&lt;Alt&gt;&lt;Shift&gt;4']</default><summary>⌘⌃⇧4</summary></key>
+    <key name="show-toolbar" type="as"><default>['&lt;Control&gt;&lt;Shift&gt;5']</default><summary>⌘⇧5: open or close the screenshot toolbar (also stops a recording)</summary></key>
+    <!-- ⌘⇧5 toolbar + recording -->
+    <key name="save-target" type="s">
+      <choices><choice value="file"/><choice value="clipboard"/><choice value="preview"/></choices>
+      <default>'file'</default><summary>Save to: a folder (location), the clipboard, or open in Markup</summary></key>
+    <key name="recent-locations" type="as"><default>[]</default><summary>Folders added via "Other Location…" (shown in Options)</summary></key>
+    <key name="toolbar-mode" type="s">
+      <choices><choice value="capture-screen"/><choice value="capture-window"/><choice value="capture-selection"/><choice value="record-screen"/><choice value="record-selection"/></choices>
+      <default>'capture-selection'</default><summary>Last chosen ⌘⇧5 mode</summary></key>
+    <key name="last-selection" type="ai"><default>[]</default><summary>[monitor, x, y, w, h] in monitor-relative logical px; empty = none</summary></key>
+    <key name="toolbar-position" type="ai"><default>[]</default><summary>[monitor, x, y] of the dragged toolbar; empty = bottom centre</summary></key>
+    <key name="microphone" type="s"><default>''</default><summary>Recording input: '' = none, else a PulseAudio/PipeWire source name</summary></key>
+    <key name="show-clicks" type="b"><default>false</default><summary>Draw a ring around each mouse click while recording</summary></key>
+    <key name="stop-recording" type="as"><default>['&lt;Control&gt;&lt;Alt&gt;Escape']</default><summary>⌘⌃Esc: stop recording</summary></key>
+  </schema>
+</schemalist>

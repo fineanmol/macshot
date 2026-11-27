@@ -1,0 +1,25 @@
+<!DOCTYPE node PUBLIC "-//freedesktop//DTD D-BUS Object Introspection 1.0//EN"
+ "http://www.freedesktop.org/standards/dbus/1.0/introspect.dtd">
+<node>
+  <!-- Bus name io.github.fineanmol.Macshot, object path /io/github/fineanmol/Macshot -->
+  <interface name="io.github.fineanmol.Macshot">
+    <!-- path: temp PNG already written by the extension. final_path: where it must end up.
+         monitor: Main.layoutManager.monitors index the capture came from.
+         to_clipboard: true when Save-to is clipboard (thumbnail still shown, nothing written to final_path). -->
+    <method name="ShowThumbnail">
+      <arg name="path" type="s" direction="in"/>
+      <arg name="final_path" type="s" direction="in"/>
+      <arg name="monitor" type="i" direction="in"/>
+    </method>
+    <method name="OpenMarkup"><arg name="path" type="s" direction="in"/></method>
+    <!-- Commit (save) every pending thumbnail now. Called by the extension before each new capture. -->
+    <method name="CommitPending"/>
+    <!-- Emitted after the thumbnail window is mapped, so the extension can place it.
+         title is the unique window title "macshot-thumbnail-<n>". -->
+    <signal name="ThumbnailWindowReady">
+      <arg name="title" type="s"/>
+      <arg name="monitor" type="i"/>
+      <arg name="stack_index" type="i"/>
+    </signal>
+  </interface>
+</node>

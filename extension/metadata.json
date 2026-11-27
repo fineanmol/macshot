@@ -1,0 +1,8 @@
+{
+  "uuid": "macshot@fineanmol",
+  "name": "macshot",
+  "description": "macOS-style screenshots: full screen, selection, window mode, floating thumbnail, Markup.",
+  "shell-version": ["50"],
+  "settings-schema": "org.gnome.shell.extensions.macshot",
+  "url": "https://github.com/fineanmol/macshot"
+}
