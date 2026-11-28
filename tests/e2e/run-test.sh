@@ -21,7 +21,7 @@ before=$(md5sum "$DCONF" 2>/dev/null | cut -d' ' -f1)
 env -i HOME="$HOME" USER="$USER" LANG="${LANG:-en_US.UTF-8}" PATH=/usr/local/bin:/usr/bin:/bin:$HOME/.local/bin \
   XDG_RUNTIME_DIR="$RT" XDG_CONFIG_HOME="$W/cfg" XDG_CACHE_HOME="$W/cache" XDG_DATA_HOME="$D" \
   XDG_DATA_DIRS=/usr/local/share:/usr/share XDG_CURRENT_DESKTOP=GNOME GIO_USE_VFS=local \
-  HARNESS="$H" MACSHOT_ROOT="$ROOT" WORK="$W" NAME="$NAME" TEST="$TEST" \
+  MONITORS="$MONITORS" HARNESS="$H" MACSHOT_ROOT="$ROOT" WORK="$W" NAME="$NAME" TEST="$TEST" \
   timeout "${TIMEOUT:-120}" dbus-run-session -- "$H/shell.sh" > "$W/outer.log" 2>&1
 after=$(md5sum "$DCONF" 2>/dev/null | cut -d' ' -f1)
 # Any write to the real dconf during the run trips this, including ones the desktop made itself.

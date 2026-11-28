@@ -6,7 +6,7 @@ gsettings set org.gnome.desktop.interface enable-hot-corners false
 [ -f $XDG_CONFIG_HOME/dconf/user ] || { echo "ABORT: dconf not isolated" > $WORK/test.out; exit 1; }
 GSETTINGS_SCHEMA_DIR=$MACSHOT_ROOT/extension/schemas gsettings set org.gnome.shell.extensions.macshot location "$WORK/Desktop"
 gnome-shell --headless --wayland --no-x11 --wayland-display=wl-macshot \
-  --virtual-monitor 1920x1200 --virtual-monitor 3440x1440 > $WORK/shell.log 2>&1 &
+  $(for m in ${MONITORS:-1920x1200 3440x1440}; do printf -- "--virtual-monitor %s " $m; done) > $WORK/shell.log 2>&1 &
 PID=$!
 (for i in $(seq 1 40); do gdbus introspect --session -d org.gnome.Shell -o / >/dev/null 2>&1 && break; python3 -c "import time; time.sleep(0.3)"; done; dbus-update-activation-environment WAYLAND_DISPLAY=wl-macshot XDG_SESSION_TYPE=wayland)
 for i in $(seq 1 60); do

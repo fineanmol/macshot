@@ -7,6 +7,8 @@ macOS screenshot tool, feature for feature.
 It is a GNOME Shell extension (the parts that need the whole desktop: overlays, capture, recording)
 plus a small GTK 4 / libadwaita app (the floating thumbnail and Markup).
 
+![Ctrl+Shift+4, drag a selection, click the floating thumbnail, crop in Markup, Done](docs/demo.gif)
+
 > Status: early. Every feature below is built and covered by automated end-to-end tests that drive a
 > real headless GNOME Shell, but it has had little use on real desktops yet. Bug reports welcome.
 > See [STATUS.md](STATUS.md) for the item-by-item comparison with macOS.
