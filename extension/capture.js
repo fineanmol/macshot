@@ -522,10 +522,12 @@ export class Capturer {
         if (sound)
             this.playShutter();
 
-        if (clipboard) {
+        // Every capture lands on the clipboard (only the main display's for ⌘⇧3), so it can be
+        // pasted straight away; the plain variant also keeps its thumbnail and file.
+        if (clipboard || index === 1)
             St.Clipboard.get_default().set_content(St.ClipboardType.CLIPBOARD, 'image/png', png);
+        if (clipboard)
             return null;
-        }
 
         const s = this._settings;
         let bytes = png;
